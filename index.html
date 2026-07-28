@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misa de Acción de Gracias - Julieta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- REPRODUCTOR DE YOUTUBE (oculto) -->
+    <!-- ========================= -->
+    <div id="youtubePlayer" style="display: none;">
+        <iframe id="youtubeIframe" 
+            src="https://www.youtube.com/embed/ZT0aOrjIcVE?autoplay=0&rel=0&loop=1&playlist=ZT0aOrjIcVE&enablejsapi=1"
+            allow="autoplay; encrypted-media"
+            style="width: 1px; height: 1px; border: 0;">
+        </iframe>
+    </div>
+
+    <!-- ========================= -->
+    <!-- PANTALLA INICIAL - SOBRE CON TÍTULO -->
+    <!-- ========================= -->
+    <section id="intro">
+        <div class="intro-content">
+            <div class="intro-header">
+                <h3>Misa de Acción de Gracias</h3>
+                <h1>36° Cumpleaños</h1>
+                <!-- <h2>Julieta Gordillo</h2> -->
+                <p>Con un corazón agradecido por un año más de vida...</p>
+                <br>
+                <!-- <p>Julieta Gordillo</p> -->
+            </div>
+            <div class="sobre" id="sobre">
+                <div class="tapa"></div>
+                <div class="carta">
+                    <h2>Misa de Acción de Gracias</h2>
+                    <p>36° Cumpleaños</p>
+                </div>
+                <div class="frente"></div>
+            </div>
+            <button id="abrir">📩 Abrir invitación</button>
+        </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- INVITACIÓN COMPLETA -->
+    <!-- ========================= -->
+    <main id="invitacion">
+
+        <!-- PORTADA -->
+        <section class="hero">
+            <h3>Misa de Acción de Gracias</h3>
+            <h1>Julieta Gordillo</h1>
+            <p>Con un corazón agradecido por un año más de vida...</p>
+            <div class="flecha">↓</div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- BOTÓN DE MÚSICA - Control -->
+        <!-- ============================================================ -->
+        <section class="musica-section">
+            <button id="btnMusica" class="btn-musica-principal">
+                🎵 Reproduce mi canción
+            </button>
+            <p class="musica-sub">"Solas" - Jamie Duffy</p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- HISTORIA -->
+        <!-- ============================================================ -->
+        <section class="historia">
+
+            <h2>Un 30 de julio de 1990 nací...</h2>
+            <img src="assets/imagenes/bebe.png" class="foto-historia" alt="Julieta bebé">
+
+            <h2>¿Quién pensaría que este terroncito de azúcar estuvo a punto de morir?</h2>
+            <video src="assets/video/sisi.mp4" class="video-historia" autoplay muted loop playsinline></video>
+
+            <div class="momento-impacto">
+                <h1>¡SI!</h1>
+                <p>como lo lees!</p>
+                <h2>El mismo día que nací iba a dejar de existir!</h2>
+            </div>
+
+            <img src="assets/imagenes/Si.jpeg" class="gif-historia" alt="¡Sí!">
+
+           <div class="momento-impacto seccion-que-crees">
+                <!-- FONDO DE PREGUNTAS (animado) -->
+                <div class="fondo-preguntas"></div>
+            
+                    <!-- SIGNOS DECORATIVOS ESTÁTICOS -->
+                    <span class="pregunta-deco pregunta-deco-1">¿?</span>
+                    <span class="pregunta-deco pregunta-deco-2">¿Qué?</span>
+                    <span class="pregunta-deco pregunta-deco-3">¿?</span>
+                    <span class="pregunta-deco pregunta-deco-4">¿Qué?</span>
+                    <span class="pregunta-deco pregunta-deco-5">¿?</span>
+                    
+                    <h2 class="titulo-que-crees">Pero qué crees?</h2>
+                    
+                    <div class="imagenes-juntas">
+                        <div class="imagen-item">
+                            <img src="assets/imagenes/crees2.jpeg" alt="Crees 2" loading="lazy">
+                        </div>
+                        <div class="imagen-item">
+                            <img src="assets/imagenes/crees1.jpeg" alt="Crees 1" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+            <div class="momento-impacto seccion-aferre">
+                
+    <div class="aferre-fondo"></div>
+    
+    <h2 class="aferre-titulo">
+        <!-- <span class="aferre-icono">💪</span> -->
+        Me aferré a esta vida
+        <!-- <span class="aferre-icono">💪</span> -->
+    </h2>
+    
+    <div class="aferre-container">
+        <div class="aferre-item aferre-item-1">
+            <div class="aferre-imagen-wrapper">
+                <img src="assets/imagenes/aferre2.jpeg" alt="Aferre 2" loading="lazy">
+                <div class="aferre-overlay">
+                    <span class="aferre-overlay-text">✨ Fuerza</span>
+                </div>
+            </div>
+            <!-- <p class="aferre-pie">"Cada paso fue una victoria"</p> -->
+        </div>
+        
+        <div class="aferre-item aferre-item-2">
+            <div class="aferre-imagen-wrapper">
+                <img src="assets/imagenes/aferre.jpeg" alt="Aferre 1" loading="lazy">
+                <div class="aferre-overlay">
+                    <span class="aferre-overlay-text">🌟 Vida</span>
+                </div>
+            </div>
+            <!-- <p class="aferre-pie">"Nunca dejé de creer"</p> -->
+        </div>
+    </div>
+</div>
+
+            <!-- <div class="momento-impacto">
+                <h2>Y hoy estoy por cumplir 36 años!</h2>
+                <div class="collage">
+                    <img src="assets/imagenes/collage4.jpeg" alt="Collage 4">
+                    <img src="assets/imagenes/collage3.jpeg" alt="Collage 3">
+                    <img src="assets/imagenes/collage2.jpeg" alt="Collage 2">
+                    <img src="assets/imagenes/collage1.jpeg" alt="Collage 1">
+                </div>
+            </div> -->
+
+            <div class="momento-impacto collage-momento">
+    <h2>Y hoy estoy por cumplir 36 años!</h2>
+    
+    <div class="collage-padre">
+        <!-- Foto principal (más grande) -->
+        <div class="collage-item principal" style="background-image: url('assets/imagenes/collage1.jpeg');">
+            <span class="collage-tag">✨ 2026</span>
+        </div>
+        
+        <!-- Foto 2 -->
+        <div class="collage-item" style="background-image: url('assets/imagenes/collage3.jpeg');">
+            <span class="collage-tag">🎂</span>
+        </div>
+        
+        <!-- Foto 3 -->
+        <div class="collage-item" style="background-image: url('assets/imagenes/collage4.jpeg');">
+            <span class="collage-tag">❤️</span>
+        </div>
+        <!-- Foto 3 -->
+        <div class="collage-item" style="background-image: url('assets/imagenes/collage2.jpeg');">
+            <span class="collage-tag">❤️</span>
+        </div>
+        
+        <!-- Foto 4 -->
+        <div class="collage-item" style="background-image: url('assets/imagenes/hemosa.jpeg');">
+            <span class="collage-tag">🕊️</span>
+        </div>
+        
+        <!-- Foto 5 - extra para darle más vida -->
+        <!-- <div class="collage-item" style="background-image: url('assets/imagenes/collage4.jpeg');">
+            <span class="collage-tag">🌟</span>
+        </div> -->
+    </div>
+    
+    <p class="collage-frase">"Cada imagen cuenta una historia de bendición"</p>
+</div>
+
+
+            <!-- ============================================================ -->
+            <!-- CIERRE DE HISTORIA - TODO GRACIAS A DIOS -->
+            <!-- ============================================================ -->
+            <div class="momento-impacto cierre-historia">
+                <h2 class="cierre-titulo">
+                    Todo gracias a mi Dios que me dejó vivir
+                    <span class="cierre-destacado">y hoy me ha regalado la mejor de las vidas!</span>
+                </h2>
+                
+                <div class="cierre-multimedia">
+                    <!-- Video 1 -->
+                    <div class="cierre-item cierre-video">
+                        <video 
+                            src="assets/video/bibliaa.mp4" 
+                            class="cierre-video-elemento"
+                            autoplay 
+                            muted 
+                            loop 
+                            playsinline
+                            loading="lazy">
+                        </video>
+                        <span class="cierre-badge">🎬</span>
+                    </div>
+                    
+                    <!-- Foto -->
+                    <div class="cierre-item cierre-foto">
+                        <img src="assets/carrusel/carrusel3.jpeg" alt="Julieta" loading="lazy">
+                        <span class="cierre-badge">📸</span>
+                    </div>
+                    
+                    <!-- Video 2 -->
+                    <div class="cierre-item cierre-video">
+                        <video 
+                            src="assets/video/coro.mp4" 
+                            class="cierre-video-elemento"
+                            autoplay 
+                            muted 
+                            loop 
+                            playsinline
+                            loading="lazy">
+                        </video>
+                        <span class="cierre-badge">🎬</span>
+                    </div>
+                </div>
+                
+                <!-- <div class="cierre-frase-final">
+                    <span class="cierre-corazon">❤️</span>
+                    "Cada día es un regalo del cielo"
+                    <span class="cierre-corazon">❤️</span>
+                </div> -->
+            </div>
+
+            <!-- AGRADECIMIENTO -->
+            <div class="momento-impacto agradecimiento">
+                <h2>Agradezco de igual manera el haberte encontrado</h2>
+                <p class="frase-agradecimiento">
+                    y por eso deseo con todo mi corazón<br>
+                    que me acompañes para decirle a Dios...
+                </p>
+                <h1 class="gracias-final">Gracias</h1>
+                <div class="corazon-decorativo">❤️</div>
+            </div>
+
+        </section>
+
+       
+      <!-- ============================================================ -->
+        <!-- COLLAGE DINÁMICO - EFECTO MOSAICO -->
+        <!-- ============================================================ -->
+      <section class="collage-dinamico-section">
+    <div class="por-tanto-container">
+        <h2>📸 POR TANTO</h2>
+        <p class="collage-subtitulo">"Cada imagen y video guarda un pedacito de mi historia"</p>
+        
+        <div class="mosaico-container" id="mosaicoContainer">
+            
+            <!-- GRANDE 1 - IMAGEN -->
+            <div class="mosaico-item mosaico-grande">
+                <img src="assets/imagenes/juliNn.jpeg" alt="Recuerdo 1" loading="lazy">
+                <span class="mosaico-tag">✨ 2024</span>
+            </div>
+            
+            <!-- NORMAL 1 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-video">
+                <video 
+                    src="assets/video/bailanding.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+            
+            <!-- NORMAL 2 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel2.jpeg" alt="Recuerdo 2" loading="lazy">
+            </div>
+            
+            
+            
+            <!-- NORMAL 3 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel4.jpeg" alt="Recuerdo 4" loading="lazy">
+            </div>
+
+           
+
+            <!-- ALTA 1 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-alto">
+                <img src="assets/carrusel/carrusel11.jpeg" alt="Recuerdo 3" loading="lazy">
+            </div>
+
+             
+
+            <!-- NORMAL 5 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel5.jpeg" alt="Recuerdo 5" loading="lazy">
+            </div>
+
+            <!-- GRANDE 4 - IMAGEN -->
+            <div class="mosaico-item mosaico-grande">
+                <img src="assets/carrusel/puca.jpeg" alt="Recuerdo 3" loading="lazy">
+                <span class="mosaico-tag">✨ 2024</span>
+            </div>
+            
+            <!-- NORMAL 4 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-video">
+                <video 
+                    src="assets/video/felizBurbujas.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+            
+            <!-- NORMAL 5 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/imagenes/verde.jpeg" alt="Recuerdo 5" loading="lazy">
+            </div>
+            
+            <!-- ANCHA 1 - IMAGEN -->
+            <div class="mosaico-item mosaico-ancho">
+                <img src="assets/carrusel/carrusel6.jpeg" alt="Recuerdo 6" loading="lazy">
+            </div>
+            
+            <!-- NORMAL 6 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel7.jpeg" alt="Recuerdo 7" loading="lazy">
+            </div>
+
+              <!-- NORMAL 11 - IMAGEN -->
+            <!-- <div class="mosaico-item">
+                <img src="assets/imagenes/naranja.jpeg" alt="Recuerdo 11" loading="lazy">
+            </div> -->
+
+            <!-- NORMAL 7 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-video">
+                <video 
+                    src="assets/video/Estanislao.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+            
+            
+            
+            <!-- NORMAL 8 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel8.jpeg" alt="Recuerdo 8" loading="lazy">
+            </div>
+
+            <!-- ALTA 1 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-alto mosaico-video">
+                <video 
+                    src="assets/video/simposium.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+            
+            <!-- GRANDE 2 - IMAGEN -->
+            <div class="mosaico-item mosaico-grande">
+                <img src="assets/carrusel/carrusel9.jpeg" alt="Recuerdo 9" loading="lazy">
+            </div>
+            
+            <!-- NORMAL 9 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-video">
+                <video 
+                    src="assets/video/bateria.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+
+            
+            <!-- NORMAL 10 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel10.jpeg" alt="Recuerdo 10" loading="lazy">
+            </div>
+            
+            <!-- NORMAL 11 - IMAGEN -->
+            <!-- <div class="mosaico-item">
+                <img src="assets/imagenes/naranja.jpeg" alt="Recuerdo 11" loading="lazy">
+            </div> -->
+
+            <!-- NORMAL 7 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-video">
+                <video 
+                    src="assets/video/Estanislao.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+            
+            <!-- NORMAL 12 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/imagenes/pintando.jpeg" alt="Recuerdo 12" loading="lazy">
+            </div>
+
+            <!-- ALTA 1 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-alto mosaico-video">
+                <video 
+                    src="assets/video/navidad.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+
+           
+            
+            <!-- GRANDE 3 - VIDEO (se reproduce automáticamente al hacer scroll) -->
+            <div class="mosaico-item mosaico-grande mosaico-video">
+                <video 
+                    src="assets/video/socialreddream.mp4" 
+                    class="mosaico-video-elemento"
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    loading="lazy">
+                </video>
+                <span class="mosaico-tag">🎬</span>
+            </div>
+
+             <!-- NORMAL 11 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/imagenes/2026.jpeg" alt="Recuerdo 11" loading="lazy">
+            </div>
+
+             <!-- NORMAL 11 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/imagenes/naranja.jpeg" alt="Recuerdo 11" loading="lazy">
+            </div>
+
+             <!-- NORMAL 11 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/imagenes/rosado.jpeg" alt="Recuerdo 11" loading="lazy">
+            </div>
+
+            
+            <!-- GRANDE 4 - IMAGEN -->
+            <!-- <div class="mosaico-item mosaico-grande">
+                <img src="assets/carrusel/puca.jpeg" alt="Recuerdo 1" loading="lazy">
+                <span class="mosaico-tag">✨ 2024</span>
+            </div> -->
+            
+        </div>
+    </div>
+</section>
+
+
+        <!-- ============================================================ -->
+        <!-- CONTADOR REGRESIVO -->
+        <!-- ============================================================ -->
+        <section class="contador-section">
+            <div class="countdown-container">
+                <div class="countdown-label">⏳ FALTAN</div>
+                <div class="countdown-timer" id="countdownDisplay">
+                    <div class="time-block"><span id="days">00</span><span class="label">Días</span></div>
+                    <div class="time-block"><span id="hours">00</span><span class="label">Horas</span></div>
+                    <div class="time-block"><span id="minutes">00</span><span class="label">Minutos</span></div>
+                    <div class="time-block"><span id="seconds">00</span><span class="label">Segundos</span></div>
+                </div>
+                <p class="countdown-sub">PARA LA CELEBRACIÓN</p>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- FECHA Y HORA EXACTA -->
+        <!-- ============================================================ -->
+        <section class="fecha-hora-section">
+            <div class="fecha-hora-container">
+                <img src="assets/imagenes/fechaHora.png" class="foto-historia" alt="Julieta bebé">
+
+                <!-- <div class="fecha-hora-icono"></div>
+                <div class="fecha-hora-contenido">
+                    <p class="fecha-hora-dia">Jueves</p>
+                    <p class="fecha-hora-dia">30 de Julio 2026</p>
+                    <p class="fecha-hora-dia">19:00 hs</p>
+                </div>
+                <div class="fecha-hora-deco"></div> -->
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- UBICACIÓN - MAPA -->
+        <!-- ============================================================ -->
+        <section class="ubicacion-section">
+            <div class="ubicacion-container">
+                <h3>📍 Misa de acción de gracias</h3>
+                <h2>Ubicación</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7566.755622035596!2d-88.28856859999999!3d18.5118214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f5ba37e58b019f5%3A0x6cca1565c598c520!2sDivina%20Providencia!5e0!3m2!1ses!2smx!4v1785222649152!5m2!1ses!2smx" 
+                        width="600" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+                <p class="ubicacion-direccion">Parroquia Divina Providencia</p>
+                <p class="ubicacion-detalle">Calle Gral. Felipe Angeles 359, 77010 Chetumal, Q.R.</p>
+                <a href="https://maps.app.goo.gl/iNVcL51tHaP1XNK77" target="_blank" class="btn-mapa">
+                    📍 Ver en Google Maps
+                </a>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- REEL - HISTORIA DE VIDA (estilo Instagram) -->
+        <!-- ============================================================ -->
+        <section class="reel-section">
+            <div class="reel-container">
+                <div class="reel-header">
+                    <div class="reel-user">
+                       <div class="reel-avatar">
+                            <img src="assets/imagenes/hemosa.jpeg" alt="Julieta" class="reel-avatar-img">
+                        </div>
+                        <div class="reel-user-info">
+                            <span class="reel-username">✨ Julieta</span>
+                            <span class="reel-subtitle">Mi historia de vida</span>
+                        </div>
+                    </div>
+                    <div class="reel-actions">
+                        <button class="reel-btn-mas">•••</button>
+                    </div>
+                </div>
+
+                <div class="reel-wrapper">
+                    <video 
+                        id="reelVideo"
+                        src="assets/video/contratoJuli.mp4" 
+                        class="reel-video"
+                        poster="assets/imagenes/reelPerfil.png"
+                        preload="metadata"
+                        playsinline>
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                    
+                    <!-- Overlay de play -->
+                    <div class="reel-play-overlay" id="reelPlayOverlay">
+                        <button class="reel-btn-play" id="reelBtnPlay">
+                            <span>▶</span>
+                        </button>
+                    </div>
+
+                    <!-- Barra de progreso -->
+                    <div class="reel-progress-bar">
+                        <div class="reel-progress-track" id="reelProgressTrack">
+                            <div class="reel-progress-fill" id="reelProgressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Controles de volumen y tiempo -->
+                    <div class="reel-controls">
+                        <button class="reel-btn-volumen" id="reelBtnVolumen">
+                            🔊
+                        </button>
+                        <span class="reel-tiempo" id="reelTiempo">0:00 / 0:00</span>
+                    </div>
+                </div>
+
+                <!-- Acciones tipo Reel (like, comentario, compartir) -->
+                <div class="reel-actions-footer">
+                    <div class="reel-actions-left">
+                        <button class="reel-action-btn" id="reelBtnLike">
+                            <span class="reel-icon-like">❤️</span>
+                            <span class="reel-count" id="reelLikeCount">124</span>
+                        </button>
+                        <button class="reel-action-btn">
+                            <span class="reel-icon-comment">💬</span>
+                            <span class="reel-count">18</span>
+                        </button>
+                        <button class="reel-action-btn">
+                            <span class="reel-icon-share">↗️</span>
+                            <span class="reel-count">32</span>
+                        </button>
+                    </div>
+                    <button class="reel-action-btn" id="reelBtnFullscreen">
+                        <span class="reel-icon-fullscreen">⛶</span>
+                    </button>
+                </div>
+
+                <!-- Descripción del Reel -->
+                <div class="reel-descripcion">
+                    <p>
+                        <span class="reel-desc-user">✨ Julieta</span>
+                        Un pedacito de mi historia... cada momento ha sido un regalo de Dios. 
+                        Gracias por ser parte de mi vida. 💕
+                    </p>
+                    <span class="reel-desc-fecha">Hace 2 días</span>
+                </div>
+            </div>
+        </section>
+
+               <!-- ============================================================ -->
+        <!-- CITA BÍBLICA - Eclesiastés 7,25 -->
+        <!-- ============================================================ -->
+        <section class="cita-biblica-section">
+            <div class="cita-biblica-container">
+                <div class="cita-biblica-icono">📜</div>
+
+                <!-- ===== COLLAGE DE 2 IMÁGENES CON ANIMACIÓN ===== -->
+                <div class="cita-collage">
+                    <div class="cita-collage-item cita-collage-1">
+                        <img src="assets/imagenes/final.jpeg" alt="Fe y gratitud" loading="lazy">
+                        <span class="cita-collage-tag">🙏 Fe</span>
+                    </div>
+                    <div class="cita-collage-item cita-collage-2">
+                        <img src="assets/imagenes/hemosa.jpeg" alt="Gratitud" loading="lazy">
+                        <span class="cita-collage-tag">💛 Gratitud</span>
+                    </div>
+                </div>
+                
+                <blockquote class="cita-biblica-texto">
+                    "Cuando me dediqué a saber, 
+                    a profundizar, a buscar la sabiduría 
+                    y el porqué de las cosas, reconocí que 
+                    la maldad es una tontería y una locura."
+                </blockquote>
+                
+                <p class="cita-biblica-referencia">— Eclesiastés 7, 25 ✝️</p>
+                <!-- <p class="cita-biblica-referencia">— Ec 7, 25 ✝️</p> -->
+
+                
+                <div class="cita-biblica-decoracion">
+                    <!-- <span class="cita-biblica-cruz">✝️</span> -->
+                    <!-- <span class="cita-biblica-luz">✨</span>
+                    <span class="cita-biblica-paloma">🕊️</span> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer-invite">
+            <span class="big">Julieta · 36 años</span>
+            <small>“Un terroncito de azúcar que se aferró a la vida”</small>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

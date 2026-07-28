@@ -1,0 +1,2790 @@
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #f5e6d3;
+    color: #4f3427;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============================================================
+   PANTALLA INICIAL - SOBRE CON TÍTULO
+   ============================================================ */
+#intro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #f5e6d3 0%, #e8d5c4 100%);
+    z-index: 1000;
+    transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+    pointer-events: all;
+    padding: 20px;
+}
+
+#intro.oculto {
+    opacity: 0;
+    transform: scale(0.95);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.intro-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro-header h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #8b6b55;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.intro-header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #6b3f2b;
+    margin: 4px 0 8px;
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.intro-header p {
+    font-size: 1.1rem;
+    color: #7a5f4e;
+    font-style: italic;
+}
+
+/* SOBRE */
+.sobre {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    cursor: pointer;
+    perspective: 1000px;
+    margin-bottom: 30px;
+    transition: transform 0.5s ease;
+}
+
+.sobre:hover {
+    transform: scale(1.03);
+}
+
+.sobre .tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #d4a574;
+    clip-path: polygon(0 0, 50% 45%, 100% 0);
+    z-index: 3;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: top center;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+}
+
+.sobre .frente {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: #dbb48b;
+    border-radius: 0 0 8px 8px;
+    z-index: 1;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.sobre .frente::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,240,0.2) 0%, transparent 50%);
+    border-radius: 0 0 8px 8px;
+}
+
+.sobre .carta {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    right: 20px;
+    bottom: 15px;
+    background: #fcf8f2;
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 0;
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    transition: all 0.6s ease 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.sobre .carta h2 {
+    font-size: 1.2rem;
+    color: #6b3f2b;
+    text-align: center;
+    font-weight: 600;
+}
+
+.sobre .carta p {
+    font-size: 0.9rem;
+    color: #8b6b55;
+    margin-top: 4px;
+}
+
+.sobre.abierto .tapa {
+    transform: rotateX(-180deg);
+}
+
+.sobre.abierto .carta {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+#abrir {
+    background: #b8865a;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 60px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(184, 134, 90, 0.4);
+}
+
+#abrir:hover {
+    background: #a0704a;
+    transform: scale(1.03);
+    box-shadow: 0 6px 25px rgba(184, 134, 90, 0.5);
+}
+
+/* ============================================================
+   INVITACIÓN
+   ============================================================ */
+#invitacion {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 15px 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+}
+
+#invitacion.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+.hero {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: #fcf8f2;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.hero h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #8b6b55;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin: 4px 0 8px;
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: 1rem;
+    color: #7a5f4e;
+    font-style: italic;
+}
+
+.hero .flecha {
+    font-size: 2rem;
+    color: #b8865a;
+    margin-top: 16px;
+    animation: bounce-flecha 2s ease-in-out infinite;
+}
+
+@keyframes bounce-flecha {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ============================================================
+   HISTORIA
+   ============================================================ */
+.historia {
+    background: #fcf8f2;
+    padding: 20px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.historia h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    text-align: center;
+    color: #4f3427;
+    line-height: 1.4;
+}
+
+.foto-historia,
+.video-historia,
+.gif-historia {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.momento-impacto {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.momento-impacto h1 {
+    font-size: 4rem;
+    color: #a56b48;
+    font-weight: 700;
+}
+
+.momento-impacto p {
+    font-size: 1.2rem;
+    color: #7a5f4e;
+    font-style: italic;
+}
+
+.momento-impacto h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #4f3427;
+}
+
+.imagenes-juntas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.imagenes-juntas img {
+    width: 48%;
+    max-width: 200px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.collage img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+}
+
+.collage img:hover {
+    transform: scale(1.03);
+}
+
+/* ============================================================
+   AGRADECIMIENTO
+   ============================================================ */
+.agradecimiento {
+    background: linear-gradient(135deg, #fff9f4, #f3e7de);
+    padding: 30px 20px !important;
+    border-radius: 32px;
+    margin: 10px 0;
+    border: 1px solid #e7d3c4;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.agradecimiento h2 {
+    font-size: 1.4rem !important;
+    color: #6b3f2b !important;
+    margin-bottom: 8px;
+}
+
+.frase-agradecimiento {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #4f3427;
+    font-style: italic;
+    line-height: 1.6;
+    padding: 10px 0;
+}
+
+.gracias-final {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a56b48;
+    margin-top: 6px;
+    letter-spacing: 4px;
+}
+
+.corazon-decorativo {
+    font-size: 2.5rem;
+    margin-top: 12px;
+    animation: latido 1.5s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ============================================================
+   CARRUSEL
+   ============================================================ */
+.carrusel-section {
+    background: #fcf8f2;
+    padding: 20px 20px 30px;
+}
+
+.carrusel-titulo {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #4f3427;
+    margin-bottom: 18px;
+}
+
+.carrusel-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    background: #e8d5c4;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.carrusel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.carrusel-slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carrusel-slide img,
+.carrusel-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrusel-slide video {
+    background: #000;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.7);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4f3427;
+}
+
+.carrusel-btn:hover {
+    background: rgba(255,255,255,0.95);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.carrusel-btn.prev { left: 8px; }
+.carrusel-btn.next { right: 8px; }
+
+.carrusel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.carrusel-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carrusel-dots span.active {
+    background: #fff;
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   POR TANTO
+   ============================================================ */
+.por-tanto-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.por-tanto-container {
+    background: #fff9f4;
+    padding: 30px 22px;
+    border-radius: 28px;
+    border: 1px solid #e7d3c4;
+    text-align: center;
+}
+
+.por-tanto-container h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #6b3f2b;
+    letter-spacing: 6px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #e7d3c4;
+    padding-bottom: 12px;
+}
+
+.por-tanto-container p {
+    font-size: 1.1rem;
+    color: #4f3427;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.por-tanto-cierre {
+    font-size: 1.2rem !important;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.texto-destacado {
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+.contador-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.countdown-container {
+    background: #eee1d6;
+    border-radius: 60px;
+    padding: 20px 15px;
+    text-align: center;
+    border: 1px solid #dcc4b4;
+    box-shadow: 0 6px 0 #c9b09d;
+}
+
+.countdown-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    color: #4f3a2d;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: 'Courier New', monospace;
+    margin: 8px 0 4px;
+}
+
+.time-block {
+    background: #fcf8f2;
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid #dac2b0;
+    min-width: 65px;
+}
+
+.time-block span {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4d2f1f;
+}
+
+.time-block .label {
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    color: #7a5f4e;
+    letter-spacing: 1px;
+    display: block;
+    margin-top: -2px;
+}
+
+.countdown-sub {
+    font-size: 0.65rem;
+    color: #6b4f3d;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+/* ============================================================
+   FECHA Y HORA EXACTA
+   ============================================================ */
+.fecha-hora-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.fecha-hora-container {
+    background: linear-gradient(135deg, #f3e7de, #e8d5c4);
+    padding: 25px 20px;
+    border-radius: 28px;
+    text-align: center;
+    border: 1px solid #dcc4b4;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.fecha-hora-icono {
+    font-size: 2.5rem;
+    margin-bottom: 6px;
+}
+
+.fecha-hora-dia {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #7a5f4e;
+}
+
+.fecha-hora-fecha {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #6b3f2b;
+    margin: 2px 0;
+}
+
+.fecha-hora-hora {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #a56b48;
+    letter-spacing: 2px;
+}
+
+.fecha-hora-deco {
+    font-size: 1.5rem;
+    margin-top: 8px;
+    opacity: 0.6;
+}
+
+/* ============================================================
+   UBICACIÓN - MAPA
+   ============================================================ */
+.ubicacion-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.ubicacion-container {
+    background: #fff9f4;
+    padding: 25px 20px;
+    border-radius: 28px;
+    border: 1px solid #e7d3c4;
+    text-align: center;
+}
+
+.ubicacion-container h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #8b6b55;
+}
+
+.ubicacion-container h2 {
+    font-size: 2rem;
+    color: #6b3f2b;
+    margin-bottom: 14px;
+}
+
+.map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+}
+
+.ubicacion-direccion {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4f3427;
+}
+
+.ubicacion-detalle {
+    font-size: 0.95rem;
+    color: #7a5f4e;
+    margin: 2px 0 12px;
+}
+
+.btn-mapa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #4285F4;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-mapa:hover {
+    background: #3367d6;
+    transform: scale(1.03);
+}
+
+/* ============================================================
+   BOTÓN WHATSAPP
+   ============================================================ */
+.btn-container {
+    background: #fcf8f2;
+    text-align: center;
+    padding: 0 20px 30px;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 14px 35px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-whatsapp:hover {
+    background: #20b95a;
+    transform: scale(1.03);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-sub {
+    font-size: 0.7rem;
+    color: #7a5f4e;
+    margin-top: 6px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer-invite {
+    background: #fcf8f2;
+    text-align: center;
+    padding: 20px 20px 30px;
+    border-top: 1px solid #e2cdbb;
+    color: #6b4f3d;
+    border-radius: 0 0 32px 32px;
+}
+
+.footer-invite .big {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #7a4d33;
+}
+
+.footer-invite small {
+    display: block
+} 
+
+
+/* ============================================================
+   BOTÓN DE MÚSICA - Control
+   ============================================================ */
+.musica-section {
+    background: #fcf8f2;
+    text-align: center;
+    padding: 20px 20px 10px;
+}
+
+.btn-musica-principal {
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 60px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(184, 134, 90, 0.4);
+}
+
+.btn-musica-principal:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 30px rgba(184, 134, 90, 0.5);
+}
+
+.btn-musica-principal.reproduciendo {
+    background: linear-gradient(135deg, #25D366, #1a9c4a);
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    animation: pulso-boton 1.5s ease-in-out infinite;
+}
+
+@keyframes pulso-boton {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.musica-sub {
+    font-size: 0.85rem;
+    color: #7a5f4e;
+    margin-top: 8px;
+    font-style: italic;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   COLLAGE PADRE - Estilo moderno
+   ============================================================ */
+.collage-momento {
+    padding: 20px 0 !important;
+}
+
+.collage-padre {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    margin: 16px auto;
+    max-width: 500px;
+    width: 100%;
+    padding: 8px;
+    background: #fff9f4;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f0e0d4;
+}
+
+/* Cada item del collage */
+.collage-item {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 16px;
+    aspect-ratio: 1/1;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+}
+
+/* Item principal - ocupa 2 columnas */
+.collage-item.principal {
+    grid-row: span 2;
+    aspect-ratio: auto;
+    min-height: 280px;
+}
+
+/* Tags flotantes */
+.collage-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.collage-item:hover .collage-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efecto hover en cada foto */
+.collage-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 16px;
+}
+
+.collage-item:hover::after {
+    opacity: 1;
+}
+
+.collage-item:hover {
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Imágenes con bordes redondeados y sombras */
+.collage-item:nth-child(1) { border-radius: 20px 20px 20px 4px; }
+.collage-item:nth-child(2) { border-radius: 20px 4px 20px 4px; }
+.collage-item:nth-child(3) { border-radius: 4px 20px 4px 20px; }
+.collage-item:nth-child(4) { border-radius: 4px 20px 20px 20px; }
+.collage-item:nth-child(5) { border-radius: 20px 4px 4px 20px; }
+
+/* Frase debajo del collage */
+.collage-frase {
+    font-size: 1rem;
+    color: #7a5f4e;
+    font-style: italic;
+    margin-top: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   COLLAGE - VARIANTE CON ROTACIONES (más dinámico)
+   ============================================================ */
+.collage-padre.rotado .collage-item:nth-child(2) {
+    transform: rotate(-3deg);
+}
+
+.collage-padre.rotado .collage-item:nth-child(3) {
+    transform: rotate(2deg);
+}
+
+.collage-padre.rotado .collage-item:nth-child(4) {
+    transform: rotate(-2deg);
+}
+
+.collage-padre.rotado .collage-item:nth-child(5) {
+    transform: rotate(4deg);
+}
+
+.collage-padre.rotado .collage-item:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .collage-padre {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 6px;
+    }
+    
+    .collage-item.principal {
+        grid-row: span 1;
+        grid-column: span 2;
+        min-height: 180px;
+    }
+    
+    .collage-item {
+        aspect-ratio: 1/1;
+        min-height: 100px;
+    }
+    
+    .collage-tag {
+        font-size: 0.65rem;
+        padding: 2px 10px;
+        bottom: 6px;
+        right: 8px;
+    }
+    
+    .collage-frase {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .collage-padre {
+        gap: 6px;
+        padding: 4px;
+    }
+    
+    .collage-item.principal {
+        min-height: 140px;
+    }
+    
+    .collage-item {
+        min-height: 80px;
+    }
+}
+
+/* ============================================================
+   VIDEO HISTORIA DE VIDA
+   ============================================================ */
+.video-historia-section {
+    background: #fcf8f2;
+    padding: 20px 20px 30px;
+}
+
+.video-historia-container {
+    background: #fff9f4;
+    padding: 25px 20px 30px;
+    border-radius: 28px;
+    border: 1px solid #e7d3c4;
+    text-align: center;
+}
+
+.video-historia-container h2 {
+    font-size: 1.6rem;
+    color: #4f3427;
+    margin-bottom: 4px;
+}
+
+.video-historia-sub {
+    font-size: 1rem;
+    color: #7a5f4e;
+    font-style: italic;
+    margin-bottom: 18px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Wrapper del video */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    background: #1a1a1a;
+    aspect-ratio: 16/9;
+}
+
+.video-historia-tia {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #1a1a1a;
+}
+
+/* Botón de play personalizado */
+.btn-play-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(184, 134, 90, 0.9);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+}
+
+.btn-play-video:hover {
+    background: #b8865a;
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 30px rgba(184, 134, 90, 0.4);
+}
+
+.btn-play-video.oculto {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* Crédito del video */
+.video-credit {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #7a5f4e;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.video-credit span {
+    margin-right: 4px;
+}
+
+/* ============================================================
+   CITA BÍBLICA - Eclesiastés 7:25
+   ============================================================ */
+.cita-biblica-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.cita-biblica-container {
+    background: linear-gradient(145deg, #f3e7de, #e8d5c4);
+    padding: 35px 25px 30px;
+    border-radius: 32px;
+    text-align: center;
+    border: 1px solid #dcc4b4;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración de fondo */
+.cita-biblica-container::before {
+    content: '✝';
+    position: absolute;
+    top: -20px;
+    right: -10px;
+    font-size: 8rem;
+    color: rgba(184, 134, 90, 0.06);
+    transform: rotate(15deg);
+}
+
+.cita-biblica-container::after {
+    content: '☧';
+    position: absolute;
+    bottom: -30px;
+    left: -20px;
+    font-size: 10rem;
+    color: rgba(184, 134, 90, 0.04);
+    transform: rotate(-10deg);
+}
+
+.cita-biblica-icono {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.cita-biblica-texto {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #4f3427;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.cita-biblica-texto br {
+    display: block;
+}
+
+.cita-biblica-referencia {
+    font-size: 1rem;
+    color: #7a5f4e;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.cita-biblica-decoracion {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 1.4rem;
+    margin: 8px 0 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.cita-biblica-mensaje {
+    font-size: 1.1rem;
+    color: #6b3f2b;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(184, 134, 90, 0.2);
+    padding-top: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .video-historia-container h2 {
+        font-size: 1.3rem;
+    }
+    
+    .btn-play-video {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+    
+    .cita-biblica-texto {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .cita-biblica-container {
+        padding: 25px 18px 22px;
+    }
+    
+    .cita-biblica-decoracion {
+        gap: 12px;
+        font-size: 1.2rem;
+    }
+    
+    .cita-biblica-mensaje {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .cita-biblica-texto {
+        font-size: 0.95rem;
+    }
+    
+    .btn-play-video {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ============================================================
+   REEL - ESTILO INSTAGRAM
+   ============================================================ */
+.reel-section {
+    background: #fcf8f2;
+    padding: 20px 20px 30px;
+}
+
+.reel-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: #1a1a1a;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid #2a2a2a;
+}
+
+/* ===== HEADER DEL REEL ===== */
+.reel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    position: relative;
+    z-index: 5;
+}
+
+.reel-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* .reel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+} */
+
+/* ===== AVATAR CON FOTO REAL ===== */
+.reel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+}
+
+.reel-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.reel-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.reel-username {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.reel-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+}
+
+.reel-btn-mas {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.reel-btn-mas:hover {
+    opacity: 1;
+}
+
+/* ===== WRAPPER DEL VIDEO ===== */
+.reel-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: #000;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #1a1a1a;
+}
+
+/* ===== OVERLAY DE PLAY ===== */
+.reel-play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.reel-play-overlay.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reel-btn-play {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: all;
+}
+
+.reel-btn-play:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+/* ===== BARRA DE PROGRESO ===== */
+.reel-progress-bar {
+    position: absolute;
+    bottom: 60px;
+    left: 16px;
+    right: 16px;
+    z-index: 4;
+}
+
+.reel-progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.reel-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #b8865a, #e8a87c);
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+/* ===== CONTROLES (volumen y tiempo) ===== */
+.reel-controls {
+    position: absolute;
+    bottom: 70px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.reel-wrapper:hover .reel-controls {
+    opacity: 1;
+}
+
+.reel-btn-volumen {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.reel-btn-volumen:hover {
+    opacity: 1;
+}
+
+.reel-tiempo {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    opacity: 0.8;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* ===== ACCIONES FOOTER (Like, comentario, compartir) ===== */
+.reel-actions-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.reel-actions-left {
+    display: flex;
+    gap: 16px;
+}
+
+.reel-action-btn {
+    background: none;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 4px 6px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.reel-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.reel-action-btn .reel-icon-like,
+.reel-action-btn .reel-icon-comment,
+.reel-action-btn .reel-icon-share,
+.reel-action-btn .reel-icon-fullscreen {
+    font-size: 1.2rem;
+}
+
+.reel-action-btn .reel-count {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.reel-action-btn.liked .reel-icon-like {
+    animation: likeAnim 0.6s ease;
+}
+
+@keyframes likeAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* ===== DESCRIPCIÓN DEL REEL ===== */
+.reel-descripcion {
+    padding: 12px 16px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.reel-descripcion p {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.reel-desc-user {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.reel-desc-fecha {
+    display: block;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.6rem;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .reel-container {
+        max-width: 100%;
+        border-radius: 16px;
+    }
+    
+    .reel-btn-play {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+    
+    .reel-username {
+        font-size: 0.75rem;
+    }
+    
+    .reel-action-btn .reel-icon-like,
+    .reel-action-btn .reel-icon-comment,
+    .reel-action-btn .reel-icon-share,
+    .reel-action-btn .reel-icon-fullscreen {
+        font-size: 1rem;
+    }
+    
+    .reel-action-btn .reel-count {
+        font-size: 0.65rem;
+    }
+    
+    .reel-descripcion p {
+        font-size: 0.7rem;
+    }
+    
+    .reel-controls {
+        bottom: 60px;
+    }
+    
+    .reel-progress-bar {
+        bottom: 50px;
+    }
+}
+
+@media (max-width: 380px) {
+    .reel-btn-play {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+    
+    .reel-actions-left {
+        gap: 10px;
+    }
+}
+
+/* ============================================================
+   COLLAGE DE 2 IMÁGENES CON ANIMACIÓN (dentro de cita bíblica)
+   ============================================================ */
+.cita-collage {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: stretch;
+    margin: 16px auto 20px;
+    max-width: 420px;
+    width: 100%;
+    padding: 6px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cita-collage-item {
+    flex: 1;
+    min-width: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1/1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    
+    /* Animación de entrada */
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    animation: citaCollageEntrada 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Cada imagen con un retraso diferente */
+.cita-collage-1 {
+    animation-delay: 0.2s;
+}
+
+.cita-collage-2 {
+    animation-delay: 0.4s;
+}
+
+/* Animación de entrada */
+@keyframes citaCollageEntrada {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cita-collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Hover: zoom y sombra */
+.cita-collage-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+}
+
+.cita-collage-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Tags flotantes en las imágenes */
+.cita-collage-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 3px 14px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.cita-collage-item:hover .cita-collage-tag {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Efecto de brillo en las imágenes */
+.cita-collage-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 16px;
+}
+
+.cita-collage-item:hover::after {
+    opacity: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .cita-collage {
+        gap: 10px;
+        padding: 4px;
+        max-width: 320px;
+    }
+    
+    .cita-collage-item {
+        border-radius: 12px;
+    }
+    
+    .cita-collage-tag {
+        font-size: 0.6rem;
+        padding: 2px 10px;
+        bottom: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cita-collage {
+        gap: 8px;
+        max-width: 260px;
+    }
+    
+    .cita-collage-item {
+        border-radius: 10px;
+    }
+}
+
+
+/* ============================================================
+   SECCIÓN "PERO QUÉ CREES?" - FONDO CON PREGUNTAS MEJORADO
+   ============================================================ */
+
+.seccion-que-crees {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 20px 30px !important;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fcf8f2, #f3e7de);
+    border: 2px solid #dcc4b4;
+    margin: 15px 0;
+    min-height: 340px;
+}
+
+/* ===== FONDO CON PREGUNTAS - CAPAS ANIMADAS ===== */
+.fondo-preguntas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Capa 1: ¿Qué? - Grande */
+.fondo-preguntas::before {
+    content: "¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué?";
+    position: absolute;
+    top: -5%;
+    left: -50%;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: rgba(184, 134, 90, 0.35);
+    white-space: nowrap;
+    letter-spacing: 30px;
+    word-spacing: 50px;
+    line-height: 4.5;
+    width: 300%;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 0 0 30px rgba(184, 134, 90, 0.15);
+    transform: rotate(-6deg);
+    animation: scrollPreguntas 18s linear infinite;
+}
+
+/* Capa 2: ¿Qué? - Mediano (dirección inversa) */
+.fondo-preguntas::after {
+    content: "¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué? ¿Qué?";
+    position: absolute;
+    bottom: -5%;
+    left: -50%;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: rgba(184, 134, 90, 0.20);
+    white-space: nowrap;
+    letter-spacing: 25px;
+    word-spacing: 40px;
+    line-height: 4;
+    width: 300%;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 0 0 30px rgba(184, 134, 90, 0.10);
+    transform: rotate(8deg);
+    animation: scrollPreguntas 22s linear infinite reverse;
+}
+
+/* ===== CAPAS ADICIONALES CON SIGNOS ===== */
+.fondo-preguntas .capa-signos {
+    position: absolute;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(184, 134, 90, 0.25);
+    white-space: nowrap;
+    letter-spacing: 15px;
+    word-spacing: 20px;
+    line-height: 3.5;
+    width: 300%;
+    left: -50%;
+    font-family: 'Poppins', sans-serif;
+    animation: scrollPreguntas 15s linear infinite;
+}
+
+.fondo-preguntas .capa-signos:nth-child(1) {
+    top: 10%;
+    transform: rotate(-3deg);
+    font-size: 2.5rem;
+    color: rgba(184, 134, 90, 0.18);
+    animation-duration: 16s;
+    animation-direction: reverse;
+    content: "¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿? ¿?";
+}
+
+.fondo-preguntas .capa-signos:nth-child(2) {
+    bottom: 15%;
+    transform: rotate(5deg);
+    font-size: 3.5rem;
+    color: rgba(184, 134, 90, 0.22);
+    animation-duration: 19s;
+    content: "¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ? ¿ ?";
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes scrollPreguntas {
+    0% {
+        transform: translateX(0) rotate(var(--rotacion, -6deg));
+    }
+    100% {
+        transform: translateX(-25%) rotate(var(--rotacion, -6deg));
+    }
+}
+
+/* ===== SIGNOS DECORATIVOS ESTÁTICOS ===== */
+.pregunta-deco {
+    position: absolute;
+    font-weight: 900;
+    color: rgba(184, 134, 90, 0.12);
+    z-index: 0;
+    pointer-events: none;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 0 0 40px rgba(184, 134, 90, 0.05);
+}
+
+.pregunta-deco-1 {
+    top: -15px;
+    left: -10px;
+    transform: rotate(-25deg);
+    font-size: 14rem;
+    color: rgba(184, 134, 90, 0.08);
+}
+
+.pregunta-deco-2 {
+    bottom: -40px;
+    right: -20px;
+    transform: rotate(18deg);
+    font-size: 16rem;
+    color: rgba(184, 134, 90, 0.09);
+}
+
+.pregunta-deco-3 {
+    top: 35%;
+    right: -30px;
+    transform: rotate(50deg);
+    font-size: 9rem;
+    color: rgba(184, 134, 90, 0.06);
+}
+
+.pregunta-deco-4 {
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-10deg);
+    font-size: 6rem;
+    color: rgba(184, 134, 90, 0.05);
+}
+
+.pregunta-deco-5 {
+    bottom: 20%;
+    left: -20px;
+    transform: rotate(30deg);
+    font-size: 10rem;
+    color: rgba(184, 134, 90, 0.07);
+}
+
+/* ===== TÍTULO ===== */
+.titulo-que-crees {
+    position: relative;
+    z-index: 2;
+    font-size: 2.4rem !important;
+    color: #6b3f2b !important;
+    font-weight: 700 !important;
+    text-shadow: 
+        0 2px 30px rgba(255, 255, 255, 0.95),
+        0 4px 50px rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ===== IMÁGENES ===== */
+.imagenes-juntas {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+}
+
+.imagen-item {
+    flex: 1;
+    min-width: 150px;
+    max-width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: transparent;
+    aspect-ratio: 1/1;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+}
+
+.imagen-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.1) 0%, transparent 40%);
+    pointer-events: none;
+    border-radius: 16px;
+}
+
+.imagen-item:hover {
+    transform: scale(1.06) rotate(-1deg);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+    border-color: #b8865a;
+    z-index: 3;
+}
+
+.imagen-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    image-rendering: auto;
+    transition: transform 0.5s ease;
+}
+
+.imagen-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .seccion-que-crees {
+        padding: 25px 12px 20px !important;
+        min-height: 280px;
+    }
+
+    .fondo-preguntas::before {
+        font-size: 2.8rem !important;
+        letter-spacing: 18px;
+        word-spacing: 30px;
+        line-height: 3.5;
+    }
+
+    .fondo-preguntas::after {
+        font-size: 2rem !important;
+        letter-spacing: 15px;
+        word-spacing: 25px;
+        line-height: 3;
+    }
+
+    .fondo-preguntas .capa-signos {
+        font-size: 1.8rem !important;
+        letter-spacing: 10px;
+        word-spacing: 15px;
+        line-height: 2.8;
+    }
+
+    .fondo-preguntas .capa-signos:nth-child(2) {
+        font-size: 2.2rem !important;
+    }
+
+    .titulo-que-crees {
+        font-size: 1.8rem !important;
+    }
+
+    .imagen-item {
+        min-width: 110px;
+        max-width: 200px;
+        border-width: 3px;
+    }
+
+    .imagenes-juntas {
+        gap: 12px;
+    }
+
+    .pregunta-deco {
+        font-size: 5rem !important;
+    }
+    
+    .pregunta-deco-1 { font-size: 7rem !important; }
+    .pregunta-deco-2 { font-size: 8rem !important; }
+    .pregunta-deco-3 { font-size: 5rem !important; }
+    .pregunta-deco-4 { font-size: 3.5rem !important; }
+    .pregunta-deco-5 { font-size: 5.5rem !important; }
+}
+
+@media (max-width: 380px) {
+    .fondo-preguntas::before {
+        font-size: 2rem !important;
+        letter-spacing: 12px;
+        word-spacing: 20px;
+        line-height: 2.8;
+    }
+
+    .fondo-preguntas .capa-signos {
+        font-size: 1.4rem !important;
+        letter-spacing: 8px;
+        word-spacing: 12px;
+        line-height: 2.5;
+    }
+
+    .imagen-item {
+        min-width: 90px;
+        max-width: 150px;
+        border-width: 2px;
+    }
+
+    .imagenes-juntas {
+        gap: 8px;
+    }
+}
+
+
+
+/*Mosaico de imágenes con animación y tags flotantes */
+/* ============================================================
+   COLLAGE MOSAICO - ESTILOS
+   ============================================================ */
+.collage-dinamico-section {
+    background: #fcf8f2;
+    padding: 10px 20px 30px;
+}
+
+.collage-subtitulo {
+    text-align: center;
+    font-size: 1rem;
+    color: #7a5f4e;
+    font-style: italic;
+    margin: -8px 0 16px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.mosaico-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 150px;
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.mosaico-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.mosaico-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.mosaico-item:hover {
+    transform: scale(1.04);
+    z-index: 3;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    border-color: #b8865a;
+}
+
+.mosaico-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ===== TAMAÑOS ESPECIALES ===== */
+.mosaico-grande {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.mosaico-alto {
+    grid-row: span 2;
+}
+
+.mosaico-ancho {
+    grid-column: span 2;
+}
+
+/* ===== TAGS ===== */
+.mosaico-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.mosaico-item:hover .mosaico-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    .mosaico-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 120px;
+        gap: 8px;
+    }
+    
+    .mosaico-grande {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+    
+    .mosaico-alto {
+        grid-row: span 1;
+    }
+    
+    .mosaico-ancho {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 400px) {
+    .mosaico-container {
+        grid-auto-rows: 100px;
+        gap: 6px;
+    }
+    
+    .mosaico-tag {
+        font-size: 0.6rem;
+        padding: 2px 10px;
+        bottom: 6px;
+        right: 8px;
+    }
+}
+
+/* ============================================================
+   MOSAICO CON VIDEOS - ESTILOS
+   ============================================================ */
+
+/* Contenedor de video dentro del mosaico */
+.mosaico-video {
+    position: relative;
+    background: #1a1a1a;
+    overflow: hidden;
+}
+
+.mosaico-video-elemento {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Tag para videos */
+.mosaico-video .mosaico-tag {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+/* Efecto hover en videos */
+.mosaico-video:hover .mosaico-video-elemento {
+    filter: brightness(0.85);
+    transition: filter 0.3s ease;
+}
+
+/* Indicador de que es un video (pequeño ícono en la esquina) */
+.mosaico-video::after {
+    content: '▶';
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    font-family: 'Poppins', sans-serif;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    padding: 2px 10px;
+    border-radius: 12px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    .mosaico-video::after {
+        font-size: 0.6rem;
+        padding: 2px 8px;
+        top: 6px;
+        left: 8px;
+    }
+}
+
+
+
+/* ============================================================
+   CIERRE DE HISTORIA - TODO GRACIAS A DIOS
+   ============================================================ */
+.cierre-historia {
+    padding: 20px 0 10px !important;
+    background: linear-gradient(145deg, #fcf8f2, #f3e7de);
+    border-radius: 28px;
+    padding: 30px 20px !important;
+    border: 1px solid #e7d3c4;
+    margin: 10px 0;
+}
+
+.cierre-titulo {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #4f3427;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.cierre-destacado {
+    display: block;
+    font-weight: 700;
+    color: #6b3f2b;
+    background: linear-gradient(135deg, #b8865a, #8b5a3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.8rem;
+    margin-top: 4px;
+}
+
+/* ===== MULTIMEDIA - 2 VIDEOS + 1 FOTO ===== */
+.cierre-multimedia {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto 16px;
+}
+
+.cierre-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.cierre-item:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border-color: #b8865a;
+    z-index: 2;
+}
+
+.cierre-item img,
+.cierre-video-elemento {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cierre-video-elemento {
+    background: #1a1a1a;
+}
+
+/* Badge flotante */
+.cierre-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+}
+
+.cierre-item:hover .cierre-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Frase final */
+.cierre-frase-final {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #7a5f4e;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 1px;
+    padding-top: 12px;
+    border-top: 1px dashed #e2cdbb;
+}
+
+.cierre-corazon {
+    color: #c0392b;
+    margin: 0 8px;
+    display: inline-block;
+    animation: latido 1.5s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .cierre-titulo {
+        font-size: 1.3rem;
+    }
+    
+    .cierre-destacado {
+        font-size: 1.4rem;
+    }
+    
+    .cierre-multimedia {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    /* El primer video ocupa 2 columnas en móvil */
+    .cierre-item:first-child {
+        grid-column: span 2;
+    }
+    
+    .cierre-frase-final {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .cierre-multimedia {
+        gap: 8px;
+    }
+    
+    .cierre-badge {
+        font-size: 0.6rem;
+        padding: 2px 8px;
+    }
+}
+
+/* ============================================================
+   SECCIÓN "ME AFERRÉ A ESTA VIDA" - ESTILO MEJORADO
+   ============================================================ */
+
+.seccion-aferre {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 15px 20px !important;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fcf8f2, #f3e7de);
+    border: 1px solid #e7d3c4;
+    margin: 10px 0;
+}
+
+/* ===== TÍTULO ===== */
+.aferre-titulo {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    color: #6b3f2b !important;
+    text-align: center;
+    margin-bottom: 18px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.aferre-icono {
+    font-size: 1.8rem;
+    display: inline-block;
+    animation: latido 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   OPCIÓN 1 - ESTILO ELEGANTE
+   ============================================================ */
+.aferre-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.aferre-item {
+    flex: 1;
+    min-width: 140px;
+    max-width: 280px;
+    text-align: center;
+}
+
+.aferre-imagen-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.aferre-imagen-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.aferre-imagen-wrapper:hover {
+    transform: scale(1.04) rotate(-1deg);
+    border-color: #b8865a;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.aferre-imagen-wrapper:hover img {
+    transform: scale(1.08);
+}
+
+/* Overlay de texto */
+.aferre-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 10px 14px;
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.aferre-imagen-wrapper:hover .aferre-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.aferre-overlay-text {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.aferre-pie {
+    font-size: 0.85rem;
+    color: #7a5f4e;
+    font-style: italic;
+    margin-top: 8px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* ============================================================
+   OPCIÓN 2 - ESTILO POLAROID
+   ============================================================ */
+.seccion-aferre-polaroid .aferre-titulo {
+    margin-bottom: 24px !important;
+}
+
+.aferre-polaroid-container {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.polaroid-card {
+    background: white;
+    padding: 12px 12px 18px 12px;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    width: 180px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.polaroid-card:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+}
+
+.polaroid-card-1 {
+    transform: rotate(-3deg);
+}
+
+.polaroid-card-2 {
+    transform: rotate(4deg);
+}
+
+.polaroid-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f0ece6;
+}
+
+.polaroid-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.polaroid-card:hover .polaroid-img img {
+    transform: scale(1.05);
+}
+
+.polaroid-texto {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    color: #4f3427;
+    margin: 6px 0 2px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+}
+
+.polaroid-fecha {
+    display: block;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.55rem;
+    color: #b8865a;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   OPCIÓN 3 - ESTILO MODERNO CON BORDE DORADO
+   ============================================================ */
+.seccion-aferre-moderno {
+    background: linear-gradient(145deg, #fcf8f2, #f5ece4);
+}
+
+.aferre-moderno-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.aferre-moderno-icono {
+    font-size: 1.6rem;
+}
+
+.aferre-moderno-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.aferre-moderno-item {
+    flex: 1;
+    min-width: 140px;
+    max-width: 280px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 2px solid rgba(184, 134, 90, 0.15);
+    transition: all 0.4s ease;
+}
+
+.aferre-moderno-item:hover {
+    transform: translateY(-6px);
+    border-color: #b8865a;
+    box-shadow: 0 12px 40px rgba(184, 134, 90, 0.15);
+}
+
+.aferre-moderno-imagen {
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+
+.aferre-moderno-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.aferre-moderno-item:hover .aferre-moderno-imagen img {
+    transform: scale(1.06);
+}
+
+.aferre-moderno-info {
+    padding: 12px 14px 16px;
+    text-align: center;
+}
+
+.aferre-moderno-tag {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.aferre-moderno-texto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: #4f3427;
+    font-style: italic;
+    margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+    .aferre-titulo {
+        font-size: 1.4rem !important;
+        gap: 8px;
+    }
+    
+    .aferre-icono {
+        font-size: 1.4rem;
+    }
+    
+    .aferre-item {
+        min-width: 120px;
+        max-width: 200px;
+    }
+    
+    .polaroid-card {
+        width: 150px;
+        padding: 10px 10px 14px 10px;
+    }
+    
+    .polaroid-texto {
+        font-size: 0.6rem;
+    }
+    
+    .aferre-moderno-item {
+        min-width: 120px;
+        max-width: 200px;
+    }
+    
+    .aferre-moderno-texto {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .aferre-item {
+        min-width: 100px;
+        max-width: 160px;
+    }
+    
+    .polaroid-card {
+        width: 130px;
+        padding: 8px 8px 12px 8px;
+    }
+    
+    .aferre-moderno-item {
+        min-width: 100px;
+        max-width: 160px;
+    }
+}

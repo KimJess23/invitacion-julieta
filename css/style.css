@@ -19,6 +19,9 @@ body {
 /* ============================================================
    PANTALLA INICIAL - SOBRE CON TÍTULO
    ============================================================ */
+/* ============================================================
+   PANTALLA INICIAL - SOBRE CON TÍTULO
+   ============================================================ */
 #intro {
     position: fixed;
     top: 0;
@@ -82,7 +85,7 @@ body {
     font-style: italic;
 }
 
-/* SOBRE */
+/* ===== SOBRE ANIMADO ===== */
 .sobre {
     position: relative;
     width: 280px;
@@ -167,6 +170,7 @@ body {
     margin-top: 4px;
 }
 
+/* ✅ Estado ABIERTO del sobre */
 .sobre.abierto .tapa {
     transform: rotateX(-180deg);
 }
@@ -176,6 +180,7 @@ body {
     transform: scale(1) translateY(0);
 }
 
+/* ===== BOTÓN ABRIR ===== */
 #abrir {
     background: #b8865a;
     color: white;
@@ -2786,5 +2791,606 @@ body {
     .aferre-moderno-item {
         min-width: 100px;
         max-width: 160px;
+    }
+}
+
+
+
+
+/* ============================================================
+   RESPONSIVE MEJORADO - SOLO PARA CELULAR
+   ============================================================ */
+
+/* Pantallas medianas (tablets) */
+@media (max-width: 768px) {
+    #invitacion {
+        padding: 15px 12px 30px;
+    }
+    
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+    
+    .historia h2 {
+        font-size: 1.4rem;
+    }
+    
+    /* Mosaico: mantener 4 columnas en tablet */
+    .mosaico-container {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 130px;
+        gap: 10px;
+        max-width: 550px;
+    }
+}
+
+/* Pantallas pequeñas (celulares grandes) */
+@media (max-width: 600px) {
+    /* Mosaico: 3 columnas */
+    .mosaico-container {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 130px;
+        gap: 10px;
+        max-width: 100%;
+        padding: 0 4px;
+    }
+    
+    .mosaico-grande {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+    
+    .mosaico-alto {
+        grid-row: span 2;
+    }
+    
+    .mosaico-ancho {
+        grid-column: span 2;
+    }
+    
+    /* Collage "Y hoy estoy por cumplir 36 años" */
+    .collage-padre {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        padding: 8px;
+        max-width: 100%;
+    }
+    
+    .collage-item.principal {
+        grid-row: span 2;
+        grid-column: span 2;
+        min-height: 200px;
+    }
+    
+    .collage-item {
+        aspect-ratio: 1/1;
+        min-height: 100px;
+    }
+    
+    /* Contador */
+    .countdown-timer {
+        gap: 8px;
+    }
+    
+    .time-block {
+        min-width: 58px;
+        padding: 6px 12px;
+    }
+    
+    .time-block span {
+        font-size: 1.5rem;
+    }
+    
+    /* Mapa */
+    .ubicacion-container {
+        padding: 20px 15px;
+    }
+    
+    .ubicacion-container h2 {
+        font-size: 1.6rem;
+    }
+    
+    .map-container iframe {
+        height: 220px;
+    }
+    
+    /* Reel */
+    .reel-container {
+        max-width: 100%;
+        border-radius: 16px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+    /* Mosaico: 2 columnas */
+    .mosaico-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 120px;
+        gap: 8px;
+    }
+    
+    .mosaico-grande {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+    
+    .mosaico-alto {
+        grid-row: span 1;
+    }
+    
+    .mosaico-ancho {
+        grid-column: span 2;
+    }
+    
+    /* Collage "Y hoy estoy por cumplir 36 años" */
+    .collage-padre {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 6px;
+    }
+    
+    .collage-item.principal {
+        grid-row: span 1;
+        grid-column: span 2;
+        min-height: 160px;
+    }
+    
+    .collage-item {
+        aspect-ratio: 1/1;
+        min-height: 90px;
+    }
+    
+    .collage-tag {
+        font-size: 0.6rem;
+        padding: 2px 10px;
+        bottom: 6px;
+        right: 8px;
+    }
+    
+    .collage-frase {
+        font-size: 0.8rem;
+    }
+    
+    /* Contador */
+    .countdown-container {
+        padding: 15px 10px;
+        border-radius: 40px;
+    }
+    
+    .countdown-timer {
+        gap: 6px;
+    }
+    
+    .time-block {
+        min-width: 50px;
+        padding: 5px 8px;
+        border-radius: 30px;
+    }
+    
+    .time-block span {
+        font-size: 1.2rem;
+    }
+    
+    .time-block .label {
+        font-size: 0.45rem;
+    }
+    
+    .countdown-label {
+        font-size: 0.75rem;
+    }
+    
+    /* Mapa */
+    .map-container iframe {
+        height: 180px;
+    }
+    
+    .ubicacion-direccion {
+        font-size: 1rem;
+    }
+    
+    .ubicacion-detalle {
+        font-size: 0.8rem;
+    }
+    
+    .btn-mapa {
+        font-size: 0.8rem;
+        padding: 8px 18px;
+    }
+    
+    /* Cita bíblica */
+    .cita-biblica-texto {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    .cita-biblica-container {
+        padding: 20px 15px 18px;
+    }
+    
+    /* Agradecimiento */
+    .agradecimiento h2 {
+        font-size: 1.2rem !important;
+    }
+    
+    .frase-agradecimiento {
+        font-size: 1.1rem;
+    }
+    
+    .gracias-final {
+        font-size: 1.6rem;
+    }
+    
+    .corazon-decorativo {
+        font-size: 2rem;
+    }
+    
+    /* Sobre más pequeño */
+    .sobre {
+        width: 220px;
+        height: 160px;
+    }
+    
+    #abrir {
+        padding: 12px 30px;
+        font-size: 0.85rem;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .intro-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    /* Me aferré */
+    .aferre-container {
+        gap: 12px;
+    }
+    
+    .aferre-item {
+        min-width: 100px;
+        max-width: 160px;
+    }
+    
+    .aferre-titulo {
+        font-size: 1.3rem !important;
+    }
+    
+    /* Cierre historia */
+    .cierre-titulo {
+        font-size: 1.1rem;
+    }
+    
+    .cierre-destacado {
+        font-size: 1.2rem;
+    }
+    
+    .cierre-multimedia {
+        gap: 8px;
+    }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 380px) {
+    .mosaico-container {
+        grid-auto-rows: 100px;
+        gap: 6px;
+    }
+    
+    .mosaico-tag {
+        font-size: 0.55rem;
+        padding: 2px 8px;
+        bottom: 4px;
+        right: 6px;
+    }
+    
+    .collage-padre {
+        gap: 6px;
+        padding: 4px;
+    }
+    
+    .collage-item.principal {
+        min-height: 130px;
+    }
+    
+    .collage-item {
+        min-height: 70px;
+    }
+    
+    .collage-tag {
+        font-size: 0.5rem;
+        padding: 2px 8px;
+        bottom: 4px;
+        right: 6px;
+    }
+    
+    .time-block {
+        min-width: 42px;
+        padding: 4px 6px;
+    }
+    
+    .time-block span {
+        font-size: 1rem;
+    }
+    
+    .time-block .label {
+        font-size: 0.4rem;
+    }
+    
+    .map-container iframe {
+        height: 150px;
+    }
+    
+    .sobre {
+        width: 180px;
+        height: 130px;
+    }
+    
+    .sobre .carta h2 {
+        font-size: 0.9rem;
+    }
+    
+    .sobre .carta p {
+        font-size: 0.7rem;
+    }
+    
+    #abrir {
+        padding: 10px 20px;
+        font-size: 0.75rem;
+    }
+    
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .intro-header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Pantallas muy pequeñas (menos de 320px) */
+@media (max-width: 340px) {
+    .mosaico-container {
+        grid-auto-rows: 80px;
+        gap: 4px;
+    }
+    
+    .collage-padre {
+        gap: 4px;
+        padding: 3px;
+    }
+    
+    .collage-item.principal {
+        min-height: 100px;
+    }
+    
+    .collage-item {
+        min-height: 60px;
+    }
+    
+    .time-block {
+        min-width: 35px;
+        padding: 3px 5px;
+    }
+    
+    .time-block span {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================================
+   COLLAGE - 4 FOTOS EN 2x2 EN CELULAR
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Ocultar la foto principal (grande) en celular */
+    .collage-padre .collage-item.principal {
+        display: none !important;
+    }
+    
+    /* Grid de 2 columnas para las 4 fotos restantes */
+    .collage-padre {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto !important;
+        gap: 8px !important;
+        padding: 6px !important;
+    }
+    
+    /* Las 4 fotos restantes se ven como un cuadrado */
+    .collage-padre .collage-item {
+        aspect-ratio: 1/1 !important;
+        min-height: 120px !important;
+        border-radius: 16px !important;
+    }
+    
+    /* Ajustar bordes redondeados para las 4 fotos */
+    .collage-padre .collage-item:nth-child(1) { 
+        border-radius: 16px 16px 16px 4px !important; 
+    }
+    .collage-padre .collage-item:nth-child(2) { 
+        border-radius: 16px 4px 16px 16px !important; 
+    }
+    .collage-padre .collage-item:nth-child(3) { 
+        border-radius: 4px 16px 16px 16px !important; 
+    }
+    .collage-padre .collage-item:nth-child(4) { 
+        border-radius: 16px 16px 4px 16px !important; 
+    }
+    
+    /* Frase más pequeña */
+    .collage-frase {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ============================================================
+   MOSAICO DINÁMICO - REORGANIZACIÓN EN CELULAR
+   ============================================================ */
+
+/* Tablets y celulares grandes */
+@media (max-width: 768px) {
+    .mosaico-container {
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-auto-rows: 140px !important;
+        gap: 10px !important;
+        max-width: 100% !important;
+        padding: 0 4px !important;
+    }
+    
+    /* Los elementos grandes ocupan 2 columnas y 2 filas */
+    .mosaico-grande {
+        grid-column: span 2 !important;
+        grid-row: span 2 !important;
+    }
+    
+    /* Los elementos altos ocupan 1 columna y 2 filas */
+    .mosaico-alto {
+        grid-row: span 2 !important;
+    }
+    
+    /* Los elementos anchos ocupan 2 columnas y 1 fila */
+    .mosaico-ancho {
+        grid-column: span 2 !important;
+    }
+}
+
+/* Celulares pequeños (480px o menos) */
+@media (max-width: 480px) {
+    .mosaico-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-auto-rows: 130px !important;
+        gap: 8px !important;
+        max-width: 100% !important;
+        padding: 0 4px !important;
+    }
+    
+    /* En celular, todos los elementos ocupan 1 columna y 1 fila */
+    .mosaico-grande {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+    
+    .mosaico-alto {
+        grid-row: span 1 !important;
+    }
+    
+    .mosaico-ancho {
+        grid-column: span 1 !important;
+    }
+    
+    /* Asegurar que imágenes y videos se vean completos */
+    .mosaico-item {
+        aspect-ratio: 1/1 !important;
+        min-height: 110px !important;
+        border-radius: 12px !important;
+        border-width: 2px !important;
+    }
+    
+    .mosaico-item img,
+    .mosaico-video-elemento {
+        object-fit: cover !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    
+    /* Tags más pequeños */
+    .mosaico-tag {
+        font-size: 0.55rem !important;
+        padding: 2px 8px !important;
+        bottom: 6px !important;
+        right: 8px !important;
+    }
+    
+    /* Indicador de video más pequeño */
+    .mosaico-video::after {
+        font-size: 0.55rem !important;
+        padding: 2px 8px !important;
+        top: 6px !important;
+        left: 8px !important;
+    }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 380px) {
+    .mosaico-container {
+        grid-auto-rows: 100px !important;
+        gap: 6px !important;
+    }
+    
+    .mosaico-item {
+        min-height: 90px !important;
+        border-radius: 10px !important;
+    }
+    
+    .mosaico-tag {
+        font-size: 0.5rem !important;
+        padding: 2px 6px !important;
+        bottom: 4px !important;
+        right: 6px !important;
+    }
+    
+    .mosaico-video::after {
+        font-size: 0.5rem !important;
+        padding: 2px 6px !important;
+        top: 4px !important;
+        left: 6px !important;
+    }
+}
+
+/* ============================================================
+   AJUSTAR VIDEO E IMAGEN "SI" EN CELULAR
+   ============================================================ */
+
+@media (max-width: 480px) {
+    /* Video "sisi.mp4" - más pequeño */
+    .video-historia {
+        max-width: 250px !important;
+        border-radius: 16px !important;
+    }
+    
+    /* Imagen "Si.jpeg" - más pequeña */
+    .gif-historia {
+        max-width: 200px !important;
+        border-radius: 16px !important;
+    }
+    
+    /* Ajustar el tamaño del texto "¡SI!" */
+    .momento-impacto h1 {
+        font-size: 3rem !important;
+    }
+    
+    .momento-impacto p {
+        font-size: 1rem !important;
+    }
+    
+    .momento-impacto h2 {
+        font-size: 1.2rem !important;
+    }
+}
+
+@media (max-width: 380px) {
+    /* Aún más pequeños en celulares muy pequeños */
+    .video-historia {
+        max-width: 200px !important;
+        border-radius: 14px !important;
+    }
+    
+    .gif-historia {
+        max-width: 160px !important;
+        border-radius: 14px !important;
+    }
+    
+    .momento-impacto h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .momento-impacto p {
+        font-size: 0.9rem !important;
+    }
+    
+    .momento-impacto h2 {
+        font-size: 1rem !important;
     }
 }

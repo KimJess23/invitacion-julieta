@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head>
+<head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Misa de Acción de Gracias - Julieta</title>
@@ -14,16 +14,13 @@
 
 <body>
 
-    <!-- ========================= -->
-    <!-- REPRODUCTOR DE YOUTUBE (oculto) -->
-    <!-- ========================= -->
-    <div id="youtubePlayer" style="display: none;">
-        <iframe id="youtubeIframe" 
-            src="https://www.youtube.com/embed/ZT0aOrjIcVE?autoplay=0&rel=0&loop=1&playlist=ZT0aOrjIcVE&enablejsapi=1"
-            allow="autoplay; encrypted-media"
-            style="width: 1px; height: 1px; border: 0;">
-        </iframe>
-    </div>
+    <!-- =========== MUSICA LOCAL============== -->
+    <audio id="musicaFondo" loop preload="auto">
+        <source src="assets/audio/musica.mp3" type="audio/mpeg">
+        <!-- Si quieres soporte para más navegadores, agrega .ogg -->
+        <!-- <source src="assets/audio/mi-musica.ogg" type="audio/ogg"> -->
+        Tu navegador no soporta audio.
+    </audio>
 
     <!-- ========================= -->
     <!-- PANTALLA INICIAL - SOBRE CON TÍTULO -->
@@ -35,7 +32,7 @@
                 <h1>36° Cumpleaños</h1>
                 <!-- <h2>Julieta Gordillo</h2> -->
                 <p>Con un corazón agradecido por un año más de vida...</p>
-                <br>
+               
                 <!-- <p>Julieta Gordillo</p> -->
             </div>
             <div class="sobre" id="sobre">
@@ -73,6 +70,7 @@
             <p class="musica-sub">"Solas" - Jamie Duffy</p>
         </section>
 
+        
         <!-- ============================================================ -->
         <!-- HISTORIA -->
         <!-- ============================================================ -->
@@ -395,7 +393,7 @@
             
             <!-- GRANDE 2 - IMAGEN -->
             <div class="mosaico-item mosaico-grande">
-                <img src="assets/carrusel/carrusel9.jpeg" alt="Recuerdo 9" loading="lazy">
+                <img src="assets/imagenes/collage1.jpeg" alt="Recuerdo 9" loading="lazy">
             </div>
             
             <!-- NORMAL 9 - VIDEO (se reproduce automáticamente al hacer scroll) -->
@@ -424,7 +422,7 @@
             </div> -->
 
             <!-- NORMAL 7 - VIDEO (se reproduce automáticamente al hacer scroll) -->
-            <div class="mosaico-item mosaico-video">
+            <!-- <div class="mosaico-item mosaico-video">
                 <video 
                     src="assets/video/Estanislao.mp4" 
                     class="mosaico-video-elemento"
@@ -435,6 +433,11 @@
                     loading="lazy">
                 </video>
                 <span class="mosaico-tag">🎬</span>
+            </div> -->
+
+             <!-- NORMAL 11 - IMAGEN -->
+            <div class="mosaico-item">
+                <img src="assets/carrusel/carrusel9.jpeg" alt="Recuerdo 11" loading="lazy">
             </div>
             
             <!-- NORMAL 12 - IMAGEN -->
